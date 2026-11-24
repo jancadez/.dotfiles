@@ -230,25 +230,27 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(browser .. " --private-window"))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("woomer --monitor \"DP-1\""))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
+--hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("wlr-peek color --clipboard"))
 hl.bind(mainMod .. " + CONTROL + ALT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("cliphist list | wofi -S dmenu | cliphist decode | wl-copy"))
 
--- Fullscreen
-hl.bind("Print", hl.dsp.exec_cmd(
-    'grim -o "$(hyprctl monitors -j | jq -r \'.[] | select(.focused) | .name\')" - | wl-copy --type image/png'
-))
--- Area
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd(
-    'grim -g "$(slurp -d)" - | wl-copy --type image/png'
-))
--- Focused window
-hl.bind("ALT + Print", hl.dsp.exec_cmd(
-    [[hyprctl activewindow -j |
-      jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' |
-      grim -g - - |
-      wl-copy --type image/png]]
-))
+hl.bind("Print", hl.dsp.exec_cmd('wlr-shot screenshot --current-output "/home/jan/Pictures/Screenshots/screenshot-$(date +%F_%H-%M-%S-%N).png"'))
+hl.bind("Shift+Print", hl.dsp.exec_cmd('wlr-shot screenshot --select "/home/jan/Pictures/Screenshots/screenshot-$(date +%F_%H-%M-%S-%N).png"'))
+hl.bind("Alt+Print", hl.dsp.exec_cmd('wlr-shot screenshot --active-window "/home/jan/Pictures/Screenshots/screenshot-$(date +%F_%H-%M-%S-%N).png"'))
+
+-- hl.bind("Print", hl.dsp.exec_cmd(
+--     'grim -o "$(hyprctl monitors -j | jq -r \'.[] | select(.focused) | .name\')" - | wl-copy --type image/png'
+-- ))
+-- hl.bind("SHIFT + Print", hl.dsp.exec_cmd(
+--     'grim -g "$(slurp -d)" - | wl-copy --type image/png'
+-- ))
+-- hl.bind("ALT + Print", hl.dsp.exec_cmd(
+--     [[hyprctl activewindow -j |
+--       jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' |
+--       grim -g - - |
+--       wl-copy --type image/png]]
+-- ))
 
 hl.bind(mainMod .. " + Q", hy3.kill_active())
 

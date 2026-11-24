@@ -20,6 +20,7 @@
         dired-previous-line
         duplicate-line
         eglot-code-actions
+        eglot-rename
         electric-newline-and-maybe-indent
         embrace-change
         end-of-buffer

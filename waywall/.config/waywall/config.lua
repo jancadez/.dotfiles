@@ -64,7 +64,7 @@ return {
     remaps_text_config = { text = "chat mode", x = 2560/2 - 285, y = 1440/2 - 70, size = 8, color = "#FF00FF" },
 
     -- ==== MISC ====
-    res_1440 = false,
-    sens_change = { enabled = true, normal = 5.71448656, tall = 0.38549585 },
+    res_1440 = true,
+    sens_change = { enabled = true, normal = 5.62, tall = 0.38549585 },
     enable_resize_animations = false,
 }
