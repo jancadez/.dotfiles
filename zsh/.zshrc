@@ -75,3 +75,5 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 
 # opencode
 export PATH=/home/jan/.opencode/bin:$PATH
+
+[ -f "/home/jan/.ghcup/env" ] && . "/home/jan/.ghcup/env" # ghcup-env

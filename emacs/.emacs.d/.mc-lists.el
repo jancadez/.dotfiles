@@ -24,6 +24,7 @@
         electric-newline-and-maybe-indent
         embrace-change
         end-of-buffer
+        forward-sexp
         indent-for-tab-command
         kill-region
         kmacro-add-counter
@@ -45,6 +46,7 @@
         corfu-quit
         dired-toggle-read-only
         eglot-format
+        eldoc-box-help-at-point
         ignore
         kmacro-set-counter
         project-compile

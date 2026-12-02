@@ -15,11 +15,12 @@
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (require 'use-package)
 
-(add-to-list 'default-frame-alist '(font . "Iosevka Nerd Font-18"))
-
 (global-auto-revert-mode 1)
 (tool-bar-mode 0)
 (menu-bar-mode 0)
+(electric-pair-mode 1)
+(which-key-mode 1)
+(recentf-mode 1)
 (scroll-bar-mode 0)
 (electric-indent-mode 1)
 (global-display-line-numbers-mode 1)
@@ -53,7 +54,7 @@
 (use-package gruber-darker-theme
   :ensure t
   :init
-  (load-theme 'gruber-darker))
+  (load-theme 'gruber-darker t))
 
 (use-package vertico
   :ensure t
@@ -84,6 +85,12 @@
    ("M-y" . consult-yank-pop)
    ("C-c r" . consult-ripgrep)))
 
+(use-package consult-eglot
+  :ensure t
+  :after eglot
+  :bind (:map eglot-mode-map
+              ("M-s s" . consult-eglot-symbols)))
+
 (use-package marginalia
   :ensure t
   :init
@@ -92,24 +99,15 @@
 (setq inhibit-startup-message t)
 (setq initial-scratch-message nil)
 
-(global-set-key (kbd "<escape>") 'ignore)
-
 (global-set-key (kbd "M-.") #'xref-find-definitions)
 (global-set-key (kbd "M-,") #'xref-find-references)
 (global-set-key (kbd "M-[") #'xref-go-back)
 (global-set-key (kbd "M-]") #'xref-go-forward)
-(global-set-key (kbd "C-c k") #'eldoc-box-help-at-point)
-(global-set-key (kbd "C-c h") #'eldoc-doc-buffer)
 (global-set-key (kbd "C-c c") 'compile)
-(global-unset-key (kbd "C-c C-c"))
-(global-set-key (kbd "C-c C-c") 'recompile)
 
 (setq dired-listing-switches "-alh")
 
 (use-package magit
-  :ensure t)
-
-(use-package projectile
   :ensure t)
 
 (use-package exec-path-from-shell
@@ -207,8 +205,7 @@
   (("M-0" . ace-window)))
 
 (use-package crux
-  :ensure t
-  :defer t)
+  :ensure t)
 
 (use-package rainbow-mode
   :ensure t
@@ -218,9 +215,6 @@
   :ensure t)
 
 (use-package glsl-mode
-  :ensure t)
-
-(use-package python-mode
   :ensure t)
 
 (use-package markdown-mode
@@ -241,27 +235,37 @@
 (use-package typescript-mode
   :ensure t)
 
-(use-package css-mode
-  :ensure t)
-
 (use-package lua-mode
-  :ensure t)
+    :ensure t)
 
-(setq treesit-language-source-alist
-      '((c "https://github.com/tree-sitter/tree-sitter-c")
-		(cpp "https://github.com/tree-sitter/tree-sitter-cpp")
-		(rust "https://github.com/tree-sitter/tree-sitter-rust")
-		(typst "https://github.com/uben0/tree-sitter-typst")
-		(typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
-        (javascript "https://github.com/tree-sitter/tree-sitter-javascript")
-		(css "https://github.com/tree-sitter/tree-sitter-css")
-		(vue "https://github.com/ikatyang/tree-sitter-vue")))
+(use-package vundo
+  :ensure t
+  :bind ("C-x u" . vundo))
+
+(use-package dape
+  :ensure t
+  :custom
+  (dape-buffer-window-arrangement 'right)
+  :config
+  (add-hook 'dape-start-hook (lambda () (save-some-buffers t t)))
+  (add-hook 'dape-display-source-hook #'pulse-momentary-highlight-one-line)
+  (dape-breakpoint-global-mode))
+
+(use-package treesit-auto
+  :ensure t
+  :custom
+  (treesit-auto-install 'prompt)
+  :config
+  (treesit-auto-add-to-auto-mode-alist 'all)
+  (global-treesit-auto-mode))
 
 (add-to-list 'load-path "~/.emacs.d/vue-ts-mode")
 (require 'vue-ts-mode)
 
-(add-to-list 'major-mode-remap-alist
-             '(rust-mode . rust-ts-mode))
+(setq major-mode-remap-alist
+      '((rust-mode . rust-ts-mode)
+        (typescript-mode . typescript-ts-mode)
+        (python-mode . python-ts-mode)))
 
 (setq vue-ts-mode-indent-offset 4)
 (setq typescript-ts-mode-indent-offset 4)
@@ -285,6 +289,27 @@
   :ensure t
   :after (flycheck eglot))
 
+(use-package corfu
+  :ensure t
+  :custom
+  (corfu-auto nil)
+  :init
+  (global-corfu-mode 1)
+  :config
+  (setq completion-in-region-function #'corfu-completion-in-region))
+
+(use-package eldoc
+  :ensure t
+  :bind
+  (("C-c h" . eldoc-doc-buffer)))
+
+(use-package eldoc-box
+  :ensure t
+  :bind
+  (("C-c k" . eldoc-box-help-at-point))
+  :config
+  (setq eldoc-box-clear-with-C-g t))
+
 (use-package eglot
   :ensure t
   :bind
@@ -296,49 +321,29 @@
 		 (c++-mode . eglot-ensure)
 		 (c++-ts-mode . eglot-ensure)
 		 (csharp-mode . eglot-ensure)
+		 (csharp-ts-mode . eglot-ensure)
 		 (rust-mode . eglot-ensure)
 		 (rust-ts-mode . eglot-ensure)
-		 (glsl-mode . eglot-ensure)
 		 (python-mode . eglot-ensure)
-		 (typescript-ts-mode . eglot-ensure)
-		 (css-ts-mode . eglot-ensure)
-		 (vue-ts-mode . eglot-ensure)
-		 (lua-mode . eglot-ensure))
+		 (python-ts-mode . eglot-ensure)
+		 (typescript-mode . eglot-ensure)
+		 (typescript-ts-mode . eglot-ensure))
 
   :config
   (setq eglot-stay-out-of '(flymake))
   (add-to-list 'eglot-server-programs
-			   '((c-mode c++-mode c-ts-mode c++-ts-mode) . ("clangd")))
+			   '((c-mode c-ts-mode c++-ts-mode c++-ts-mode) . ("clangd")))
   (add-to-list 'eglot-server-programs
                '((csharp-mode csharp-ts-mode) . ("roslyn-language-server" "--stdio" "--autoLoadProjects")))
   (add-to-list 'eglot-server-programs
-			   '((python-mode) . ("pylsp")))
+			   '((python-mode python-ts-mode) . ("pylsp")))
   (add-to-list 'eglot-server-programs
                `((rust-mode rust-ts-mode) . ("rust-analyzer" :initializationOptions
                                              (:procMacro (:enable t)))))
   (add-to-list 'eglot-server-programs
-			   '(typescript-mode . ("typescript-language-server" "--stdio")))
+			   '((typescript-mode typescript-ts-mode) . ("typescript-language-server" "--stdio")))
 
 (setq eglot-events-buffer-config '(:size 0))
 (add-hook 'eglot-managed-mode-hook
 		  (lambda ()
 			(eglot-inlay-hints-mode -1))))
-
-(use-package corfu
-  :ensure t
-  :custom
-  (corfu-auto nil)
-  :init
-  (global-corfu-mode 1)
-  :config
-  (setq completion-in-region-function #'corfu-completion-in-region))
-
-(global-set-key (kbd "C-c C-SPC") #'completion-at-point)
-
-(use-package eldoc
-  :ensure t)
-
-(use-package eldoc-box
-  :ensure t
-  :config
-  (setq eldoc-box-clear-with-C-g t))

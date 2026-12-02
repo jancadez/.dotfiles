@@ -1,5 +1,6 @@
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XCURSOR_THEME XCURSOR_SIZE GDK_SCALE AVALONIA_GLOBAL_SCALE_FACTOR ELECTRON_OZONE_PLATFORM_HINT MOZ_ENABLE_WAYLAND QT_QPA_PLATFORMTHEME
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE GDK_SCALE AVALONIA_GLOBAL_SCALE_FACTOR ELECTRON_OZONE_PLATFORM_HINT MOZ_ENABLE_WAYLAND QT_QPA_PLATFORMTHEME
+exec systemctl --user set-environment DISPLAY=:1
 
 exec_always swaybg -i /home/jan/Wallpapers/wall -m fill
 exec_always keyd-application-mapper -d
@@ -8,6 +9,9 @@ exec wl-paste --watch cliphist store
 exec openrgb --startminimized
 exec kdeconnectd
 exec mkdir -p /home/jan/Pictures/Screenshots
+
+xwayland disable
+exec xwayland-satellite :1
 
 font pango: Iosevka Nerd Font Medium 12
 seat seat0 xcursor_theme Adwaita 24
@@ -26,7 +30,7 @@ set $minecraft prismlauncher
 set $monitor1 DP-1
 set $monitor2 DP-2
 
-output $monitor1 mode 2560x1440@180Hz adaptive_sync on pos 0,0 scale 1.25
+output $monitor1 mode 2560x1440@180Hz adaptive_sync on scale 1.25 pos 0,0
 output $monitor2 mode 1920x1080@165Hz adaptive_sync on
 
 input type:pointer {
@@ -50,6 +54,7 @@ input "epic-mouse-v1" {
 gaps inner 0
 default_border pixel 2
 floating_modifier $mod normal
+titlebar_padding 5
 
 bindsym $mod+Return exec $term
 bindsym $mod+Space exec $menu
@@ -167,6 +172,8 @@ bar {
     position top
     status_command while date +'%d/%m/%Y %H:%M'; do sleep 1; done
     workspace_min_width 25
+    height 24
+    tray_output none
     colors {
         statusline #ffffff
         background #000000
