@@ -3,6 +3,8 @@
 export EDITOR=emacs\ -nw
 export SUDO_EDITOR=emacs\ -nw
 
+WORDCHARS=''
+
 path+=(
 "$HOME/.dotnet/tools"
 "$HOME/.cargo/bin"
@@ -62,7 +64,9 @@ mkcd() {
 autoload -Uz colors
 colors
 
-PROMPT='%F{cyan}[%*]%f %F{green}%n@%m%f %F{blue}%~%f '
+# PROMPT='%F{cyan}[%*]%f %F{green}%n@%m%f %F{blue}%~%f '
+
+eval "$(starship init zsh)"
 
 saveshot() {
     mkdir -p "$HOME/Pictures/Screenshots"
@@ -74,6 +78,9 @@ saveshot() {
 export PATH="$HOME/.npm-global/bin:$PATH"
 
 # opencode
-export PATH=/home/jan/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# cabal
+export PATH="$HOME/.cabal/bin:$PATH"
 
 [ -f "/home/jan/.ghcup/env" ] && . "/home/jan/.ghcup/env" # ghcup-env

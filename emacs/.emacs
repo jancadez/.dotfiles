@@ -16,9 +16,11 @@
 (require 'use-package)
 
 (global-auto-revert-mode 1)
+(delete-selection-mode 1)
+(column-number-mode 1)
 (tool-bar-mode 0)
 (menu-bar-mode 0)
-(electric-pair-mode 1)
+;;(electric-pair-mode 1)
 (which-key-mode 1)
 (recentf-mode 1)
 (scroll-bar-mode 0)
@@ -75,6 +77,9 @@
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
   (completion-category-overrides nil))
+
+(setq completion-category-overrides
+      '((file (styles basic partial-completion))))
 
 (use-package consult
   :ensure t
@@ -157,6 +162,7 @@
   :bind
   (("M-p" . move-text-up)
    ("M-n" . move-text-down)))
+
 (use-package multiple-cursors
   :ensure t
   :bind
@@ -204,9 +210,6 @@
   :bind
   (("M-0" . ace-window)))
 
-(use-package crux
-  :ensure t)
-
 (use-package rainbow-mode
   :ensure t
   :hook ((prog-mode css-mode html-mode vue-ts-mode) . rainbow-mode))
@@ -238,6 +241,9 @@
 (use-package lua-mode
     :ensure t)
 
+(use-package haskell-mode
+    :ensure t)
+
 (use-package vundo
   :ensure t
   :bind ("C-x u" . vundo))
@@ -250,6 +256,9 @@
   (add-hook 'dape-start-hook (lambda () (save-some-buffers t t)))
   (add-hook 'dape-display-source-hook #'pulse-momentary-highlight-one-line)
   (dape-breakpoint-global-mode))
+
+(setq treesit-language-source-alist
+      '((vue "https://github.com/ikatyang/tree-sitter-vue")))
 
 (use-package treesit-auto
   :ensure t
@@ -299,7 +308,6 @@
   (setq completion-in-region-function #'corfu-completion-in-region))
 
 (use-package eldoc
-  :ensure t
   :bind
   (("C-c h" . eldoc-doc-buffer)))
 
@@ -311,28 +319,29 @@
   (setq eldoc-box-clear-with-C-g t))
 
 (use-package eglot
-  :ensure t
   :bind
   (("C-c C-r" . eglot-rename)
    ("C-c C-f" . eglot-format)
    ("C-c a" . eglot-code-actions))
-  :hook ((c-mode . eglot-ensure)
-         (c-ts-mode . eglot-ensure)
-		 (c++-mode . eglot-ensure)
-		 (c++-ts-mode . eglot-ensure)
-		 (csharp-mode . eglot-ensure)
-		 (csharp-ts-mode . eglot-ensure)
-		 (rust-mode . eglot-ensure)
-		 (rust-ts-mode . eglot-ensure)
-		 (python-mode . eglot-ensure)
-		 (python-ts-mode . eglot-ensure)
-		 (typescript-mode . eglot-ensure)
+  :hook ((c-mode             . eglot-ensure)
+         (c-ts-mode          . eglot-ensure)
+		 (c++-mode           . eglot-ensure)
+		 (c++-ts-mode        . eglot-ensure)
+		 (csharp-mode        . eglot-ensure)
+		 (csharp-ts-mode     . eglot-ensure)
+		 (rust-mode          . eglot-ensure)
+		 (rust-ts-mode       . eglot-ensure)
+		 (python-mode        . eglot-ensure)
+		 (python-ts-mode     . eglot-ensure)
+		 (haskell-mode       . eglot-ensure)
+		 (haskell-ts-mode    . eglot-ensure)
+		 (typescript-mode    . eglot-ensure)
 		 (typescript-ts-mode . eglot-ensure))
 
   :config
   (setq eglot-stay-out-of '(flymake))
   (add-to-list 'eglot-server-programs
-			   '((c-mode c-ts-mode c++-ts-mode c++-ts-mode) . ("clangd")))
+			   '((c-mode c-ts-mode c++-mode c++-ts-mode) . ("clangd")))
   (add-to-list 'eglot-server-programs
                '((csharp-mode csharp-ts-mode) . ("roslyn-language-server" "--stdio" "--autoLoadProjects")))
   (add-to-list 'eglot-server-programs
