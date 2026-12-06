@@ -60,6 +60,9 @@ local config = {
       remaps = keyboard_remaps,
       sensitivity = (cfg.sens_change.enabled and cfg.sens_change.normal) or 1.0,
       confine_pointer = false,
+
+      sensitivity = (cfg.sens_change.enabled and cfg.sens_change.normal) or 1.0,
+      raw_sensitivity = (cfg.sens_change.enabled and cfg.sens_change.normal) or 1.0,
    },
    theme = {
       background = cfg.bg_col,
@@ -341,23 +344,27 @@ local thin_enable = function()
    thin_active = true
    if cfg.sens_change.enabled then
       waywall.set_sensitivity(cfg.sens_change.normal)
+      waywall.set_raw_sensitivity(cfg.sens_change.normal)
    end
 end
 local tall_enable = function()
    if cfg.sens_change.enabled and not thin_active then
       waywall.set_sensitivity(cfg.sens_change.tall)
+      waywall.set_raw_sensitivity(cfg.sens_change.tall)
    end
    thin_active = false
 end
 local wide_enable = function()
    if cfg.sens_change.enabled then
       waywall.set_sensitivity(cfg.sens_change.normal)
+      waywall.set_raw_sensitivity(cfg.sens_change.normal)
    end
    thin_active = false
 end
 local res_disable = function()
    if cfg.sens_change.enabled then
       waywall.set_sensitivity(cfg.sens_change.normal)
+      waywall.set_raw_sensitivity(cfg.sens_change.normal)
    end
    thin_active = false
 end

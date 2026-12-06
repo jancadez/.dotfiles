@@ -25,6 +25,7 @@
         embrace-change
         end-of-buffer
         forward-sexp
+        haskell-indentation-common-electric-command
         indent-for-tab-command
         kill-region
         kmacro-add-counter

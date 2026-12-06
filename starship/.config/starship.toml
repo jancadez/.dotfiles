@@ -1,6 +1,6 @@
 format = """
-[\\[$time\\]](cyan) $username$hostname$directory$git_branch$git_state$git_metrics$python$nodejs$rust$haskell$jobs
-$character"""
+[╭─ ](blue)[\\[$time\\]](cyan) $username$hostname$directory$git_branch$git_state$git_metrics$python$nodejs$rust$haskell$jobs
+[╰─> ](blue)"""
 
 add_newline = false
 

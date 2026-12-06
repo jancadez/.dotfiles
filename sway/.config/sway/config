@@ -21,7 +21,7 @@ set $left h
 set $down j
 set $up k
 set $right l
-set $term foot
+set $term ghostty --working-directory=home
 set $menu bemenu-run --fn "Iosevka Nerd Font 16"
 set $browser firefox
 set $browserPrivate firefox --private-window
@@ -68,7 +68,7 @@ bindsym $mod+z exec $zoom
 bindsym $mod+p exec wlr-peek color --clipboard
 bindsym $mod+Control+Alt+l exec hyprlock
 bindsym Control+Shift+Escape exec missioncenter
-bindsym $mod+Shift+s exec cliphist list | bemenu -p Clipboard | cliphist decode | wl-copy
+bindsym $mod+Shift+s exec cliphist list | wofi -S dmenu | cliphist decode | wl-copy
 bindsym Print exec wlr-shot screenshot --current-output "/home/jan/Pictures/Screenshots/screenshot-$(date +%F_%H-%M-%S-%N).png"
 bindsym Shift+Print exec wlr-shot screenshot --select "/home/jan/Pictures/Screenshots/screenshot-$(date +%F_%H-%M-%S-%N).png"
 bindsym Alt+Print exec wlr-shot screenshot --active-window "/home/jan/Pictures/Screenshots/screenshot-$(date +%F_%H-%M-%S-%N).png"

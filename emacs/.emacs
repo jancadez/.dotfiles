@@ -307,6 +307,13 @@
   :config
   (setq completion-in-region-function #'corfu-completion-in-region))
 
+(use-package ligature
+  :ensure t)
+
+(dolist (c (string-to-list "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"))
+  (set-char-table-range composition-function-table c
+    '(["[!-/:-@\\[-`{-~]+" 0 font-shape-gstring])))
+
 (use-package eldoc
   :bind
   (("C-c h" . eldoc-doc-buffer)))

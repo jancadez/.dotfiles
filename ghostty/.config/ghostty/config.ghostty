@@ -1,0 +1,18 @@
+font-family = "Iosevka Nerd Font Mono"
+font-size = 18
+font-style = "Medium"
+font-style-bold = "Bold"
+font-style-italic = "Italic"
+font-style-bold-italic = "Bold Italic"
+
+window-padding-x = 6
+window-padding-y = 6
+window-padding-balance = true
+
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+cursor-text = #1e1e1e
+cursor-color = #ffdd33
+
+config-file = ?auto/theme.ghostty
