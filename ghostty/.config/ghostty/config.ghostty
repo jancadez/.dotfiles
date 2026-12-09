@@ -8,6 +8,7 @@ font-style-bold-italic = "Bold Italic"
 window-padding-x = 6
 window-padding-y = 6
 window-padding-balance = true
+confirm-close-surface = false
 
 cursor-style = block
 cursor-style-blink = false

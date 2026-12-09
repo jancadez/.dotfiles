@@ -49,7 +49,8 @@
 (setq-default
  tab-width 4
  c-basic-offset 4
- cperl-indent-level 4)
+ cperl-indent-level 4
+ c-ts-mode-indent-offset 4)
 
 (defalias 'yes-or-no-p 'y-or-n-p)
 
@@ -280,14 +281,26 @@
 (setq typescript-ts-mode-indent-offset 4)
 (setq css-ts-mode-indent-offset 4)
 
+(defun my/toggle-flycheck ()
+  "Toggle flycheck and its eglot integration together."
+  (interactive)
+  (if global-flycheck-mode
+      (progn
+        (global-flycheck-eglot-mode -1)
+        (global-flycheck-mode -1)
+        (message "Flycheck off"))
+    (global-flycheck-mode 1)
+    (global-flycheck-eglot-mode 1)
+    (message "Flycheck on")))
+
 (use-package flycheck
   :ensure t
   :init
   (global-flycheck-mode -1)
   :bind
-  (("C-c f" . global-flycheck-eglot-mode)
-  ("C-c p" . flycheck-previous-error)
-  ("C-c n" . flycheck-next-error)))
+  (("C-c f" . my/toggle-flycheck)
+   ("C-c p" . flycheck-previous-error)
+   ("C-c n" . flycheck-next-error)))
 
 (defvar-keymap flycheck-error-repeat-map
   :repeat t
@@ -306,9 +319,6 @@
   (global-corfu-mode 1)
   :config
   (setq completion-in-region-function #'corfu-completion-in-region))
-
-(use-package ligature
-  :ensure t)
 
 (dolist (c (string-to-list "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"))
   (set-char-table-range composition-function-table c

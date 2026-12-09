@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+
+reflector -c Slovenia,Italy,Germany,Austria,Croatia --threads 32 -p https -f 30
