@@ -1,6 +1,8 @@
 ;;; -*- lexical-binding: t; -*-
 (setq native-comp-async-report-warnings-errors 'silent)
 (setq frame-inhibit-implied-resize t)
+(setq load-prefer-newer t)
+(setq initial-scratch-message nil)
 
 (tool-bar-mode 0)
 (menu-bar-mode 0)
